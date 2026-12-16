@@ -1,23 +1,22 @@
 class Solution {
 public:
      bool isVowel(char c){
-            return c== 'a'|| c=='e'|| c == 'i' || c == 'o' || c== 'u' || c == 'A' || c == 'E'|| c == 'I' || c == 'O' || c == 'U';
+         c = tolower(c);
+        return c=='a'|| c=='e' || c=='i' || c=='o' || c=='u';
     }
     bool halvesAreAlike(string s) {
-        int n=s.size();
-       
-        int cnt1=0;
-        int cnt2=0;
-        for(int i=0;i<n/2;i++){
+        int half = s.size()/2;
+        int balance =0;
+        for(int i=0; i<half ; i++){
             if(isVowel(s[i])){
-                cnt1++;
+                balance++;
             }
-        }
-        for(int i=n/2;i<n;i++){
-            if(isVowel(s[i])){
-                cnt2++;
+            if(isVowel(s[i+half])){
+                balance--;
             }
+
         }
-    return cnt1 == cnt2;    
+    return balance == 0;
+
     }
 };
