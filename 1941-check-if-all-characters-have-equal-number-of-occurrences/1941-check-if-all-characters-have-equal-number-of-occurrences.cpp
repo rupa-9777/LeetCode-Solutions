@@ -1,21 +1,16 @@
 class Solution {
 public:
     bool areOccurrencesEqual(string s) {
-       vector <int> freq(26,0);
-       for(char c : s){
-        freq[c - 'a']++;
-       }
-       int first=0;
-       for(int i=0;i<26;i++){
-        if(freq[i]>0){
-            first = freq[i];
+        unordered_map <char,int> freq;
+        for(int i=0; i< s.size(); i++){
+            freq[s[i]]++;
         }
-       }
-       for(int i=0;i<26;i++){
-        if(freq[i]>0 && freq[i] != first){
-          return false;
+        int target = freq[s[0]];
+        for(int i=0; i<s.size();i++){
+            if(freq[s[i]]!=target){
+                return false;
+            }
         }
-       }
     return true;
     }
 };
